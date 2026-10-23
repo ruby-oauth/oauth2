@@ -410,6 +410,38 @@ RSpec.describe OAuth2::Client do
           expect(printed).to match(/FILTERED|REDACTED/)
         end
 
+        it "redacts Hash token-request bodies built by get_token with request_body auth (GHSA-cmh8-5q25-68v6)" do
+          client = stubbed_client(auth_scheme: :request_body) do |stub|
+            stub.post("/oauth/token") do
+              [200, {"Content-Type" => "application/json"}, JSON.dump("access_token" => "the-token")]
+            end
+          end
+
+          printed = capture(:stdout) do
+            client.get_token({})
+          end
+
+          # client_secret "def" travels in the request body Hash, which Faraday
+          # renders with pretty_inspect; the sanitizer must cover that shape.
+          expect(printed).not_to include("def")
+          expect(printed).to match(/FILTERED|REDACTED/)
+        end
+
+        it "redacts password grant credentials from STDOUT (GHSA-cmh8-5q25-68v6)" do
+          client = stubbed_client do |stub|
+            stub.post("/oauth/token") do
+              [200, {"Content-Type" => "application/json"}, JSON.dump("access_token" => "the-token")]
+            end
+          end
+
+          printed = capture(:stdout) do
+            client.password.get_token("the-username", "the-secret-password")
+          end
+
+          expect(printed).not_to include("the-secret-password")
+          expect(printed).to match(/FILTERED|REDACTED/)
+        end
+
         it "safely redacts obvious secrets in opaque non-JSON response bodies" do
           client = stubbed_client do |stub|
             stub.get("/opaque_secret") do
