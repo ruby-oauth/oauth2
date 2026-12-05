@@ -70,11 +70,10 @@
   ],
   "- ruby: \"ruby\"\nappraisal: \"current\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        41,
-        47,
-        53
+        43,
+        49
       ]
     }
   ],
@@ -138,15 +137,6 @@
       ]
     }
   ],
-  "bundler: latest\n- ruby: \"ruby\"": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        46,
-        52
-      ]
-    }
-  ],
   "config: .licenserc.yaml\nmode: \"check\"": [
     {
       "file": ".github/workflows/license-eye.yml",
@@ -158,20 +148,19 @@
   ],
   "exec_cmd: \"kettle-test\"\nrubygems: latest": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        44,
-        50,
-        56
+        46,
+        52
       ]
     }
   ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        101,
-        130
+        97,
+        126
       ]
     }
   ],
@@ -223,10 +212,10 @@
   ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        109,
-        133
+        105,
+        129
       ]
     }
   ]

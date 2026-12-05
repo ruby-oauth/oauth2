@@ -6,7 +6,7 @@
 # kettle-jem will then preserve content between those markers across template runs.
 # kettle-jem:unfreeze
 
-# oauth2 Rakefile v7.1.44 - 2026-11-27
+# oauth2 Rakefile v8.0.0 - 2026-12-05
 # Ruby 2.3 (Safe Navigation) or higher required
 #
 # See LICENSE.md for license information.

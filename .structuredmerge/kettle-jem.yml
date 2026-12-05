@@ -374,33 +374,6 @@ readme:
     - Versioning
   section_aliases:
     what: synopsis
-  corporate_sponsors:
-    - name: SerpApi
-      url: https://serpapi.com
-      img_src: https://serpapi.com/assets/media_kit/logo-with-wordmark.svg
-      since: '2026-01-01'
-      target_href: https://serpapi.com
-      image_src: https://serpapi.com/assets/media_kit/logo-with-wordmark.svg
-    - name: Alpha-Omega
-      url: https://alpha-omega.dev
-      img_src: https://alpha-omega.dev/wp-content/uploads/sites/22/2023/05/logo.svg
-      since: "2026-08-29"
-      until: "2027-12-31"
-      members:
-        - name: Amazon Web Services
-          url: https://aws.amazon.com
-        - name: Google
-          url: https://www.google.com
-        - name: Microsoft
-          url: https://www.microsoft.com
-        - name: Anthropic
-          url: https://www.anthropic.com
-        - name: OpenAI
-          url: https://openai.com
-        - name: Citi
-          url: https://www.citigroup.com
-        - name: GitHub
-          url: https://github.com
   # Optional package-family README block.
   # Supported values: structuredmerge
   # Leave unset for standalone kettle-rb gems and most projects.
@@ -569,6 +542,7 @@ git_drivers: semantic-diff
 #   - `duplicate_check` runs last, after all template writes are complete.
 plugins:
   - kettle-drift
+  - kettle-sponsors
 
 # Default merge options
 defaults:
@@ -610,6 +584,7 @@ tokens:
     polar: "pboling"          # Polar handle/slug only. Used as https://polar.sh/<value>. ENV: KJ_FUNDING_POLAR
     liberapay: "pboling"      # Liberapay account slug only. Used as https://liberapay.com/<value>/donate. ENV: KJ_FUNDING_LIBERAPAY
     issuehunt: "pboling"      # IssueHunt identifier/handle only, not a URL. ENV: KJ_FUNDING_ISSUEHUNT
+    cloudroom_referral: ""    # Full Cloudroom referral URL. Opt-in: when empty, the referral paragraph is omitted from README.md and FUNDING.md. ENV: KJ_FUNDING_CLOUDROOM_REFERRAL
 
   social:
     mastodon: "galtzo"       # Local handle only for the instance assumed by the template link. Current template uses https://ruby.social/@<value>. ENV: KJ_SOCIAL_MASTODON

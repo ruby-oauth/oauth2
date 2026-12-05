@@ -1,49 +1,40 @@
-## Contributing
+# Contributing
 
-Bug reports and pull requests are welcome on GitHub at [https://gitlab.com/oauth-xx/oauth2][source]
-. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to
-the [code of conduct][conduct].
+Bug reports and pull requests are welcome on [CodeBerg][📜src-cb], [GitLab][📜src-gl], or [GitHub][📜src-gh].
+This project should be a safe, welcoming space for collaboration, so contributors agree to adhere to
+the [code of conduct][🤝conduct].
 
-To submit a patch, please fork the project and create a patch with tests. Once you're happy with it send a pull request!
+To submit a patch, please fork the project, create a patch with tests, and send a pull request.
 
-## Detailed instructions on Submitting a Pull Request
-1. [Fork the repository.][fork]
-2. [Create a topic branch.][branch]
-3. Add specs for your unimplemented feature or bug fix.
-4. Run `bundle exec rake spec`. If your specs pass, return to step 3.
-5. Implement your feature or bug fix.
-6. Run `bundle exec rake`. If your specs fail, return to step 5.
-7. Run `open coverage/index.html`. If your changes are not completely covered
-   by your tests, return to step 3.
-8. Add documentation for your feature or bug fix.
-9. Run `bundle exec rake verify_measurements`. If your changes are not 100%
-   documented, go back to step 8.
-10. Commit and push your changes.
-11. [Submit a pull request.][pr]
+Remember to [![Keep A Changelog][📗keep-changelog-img]][📗keep-changelog] if you make changes.
 
-[fork]: http://help.github.com/fork-a-repo/
+## Developer Certificate of Origin
 
-[branch]: http://learn.github.com/p/branching.html
+In order to protect users of this project, we require all contributors to comply with the
+[Developer Certificate of Origin](https://developercertificate.org/).
+This ensures that all contributions are properly licensed and attributed.
 
-[pr]: http://help.github.com/send-pull-requests/
+## Help out!
 
-## Contributors
+Take a look at the open issues and pull requests, or use the gem and find something to improve.
 
-[![Contributors](https://contrib.rocks/image?repo=oauth-xx/oauth2)][contributors]
+Follow these instructions:
 
-Made with [contributors-img][contrib-rocks].
+1. Join the community: [![Ruby Users Forum][✉️ruby-forum-img]][✉️ruby-forum] [![Live Chat on Discord][✉️discord-invite-img]][✉️discord-invite]
+2. Fork the repository
+3. Create your feature branch (`git checkout -b my-new-feature`)
+4. Make some fixes.
+5. Commit your changes (`git commit -am 'feat(core): ✨ add feature'`)
+6. Push to the branch (`git push origin my-new-feature`)
+7. Make sure to add tests for it. This is important, so it doesn't break in a future release.
+8. Create new Pull Request.
+9. Announce it in the project tag on [RubyForum][✉️ruby-forum] or the org channel on [Discord][✉️discord-invite]!
 
-[comment]: <> (Following links are used by README, CONTRIBUTING)
+### AI-assisted contributions
 
-[conduct]: https://gitlab.com/oauth-xx/oauth2/-/blob/main/CODE_OF_CONDUCT.md
-
-[contrib-rocks]: https://contrib.rocks
-
-[contributors]: https://gitlab.com/oauth-xx/oauth2/-/graphs/main
-
-[comment]: <> (Following links are used by README, CONTRIBUTING, Homepage)
-
-[source]: https://gitlab.com/oauth-xx/oauth2
+AI-assisted PRs are welcome as long as you review the diff, run the test suite, and comply with the DCO above.
+This repository ships an `AGENTS.md` with project conventions and is actively developed using [Cloudroom][🖇cloudroom].
+If you want to try Cloudroom, signing up with [my referral link][🖇cloudroom] supports ongoing maintenance of this project at no extra cost to you.
 
 ## Ruby engine CI branches
 
@@ -110,6 +101,7 @@ Coverage (kettle-soup-cover / SimpleCov)
 - K_SOUP_COV_MIN_LINE: Minimum line coverage threshold (integer, e.g., 100)
 - K_SOUP_COV_MIN_BRANCH: Minimum branch coverage threshold (integer, e.g., 100)
 - K_SOUP_COV_MIN_HARD: Fail the run if thresholds are not met (true/false)
+- K_SOUP_COV_MIN_STRICT: Require 100% line, branch, and method coverage (true/false)
 - K_SOUP_COV_MULTI_FORMATTERS: Enable multiple formatters at once (true/false)
 - K_SOUP_COV_OPEN_BIN: Path to browser opener for HTML (empty disables auto-open)
 - MAX_ROWS: Limit console output rows for simplecov-console (e.g., 1)
@@ -126,6 +118,10 @@ Releasing and signing
   - Not needed on bundler >= 2.7.0, as reproducible builds have become the default.
 
 Git hooks and commit message helpers (exe/kettle-commit-msg)
+
+Start commit subjects with a Conventional Commit prefix followed by a Gitmoji,
+for example `feat(core): ✨ add feature`. Emoji-first subjects remain supported.
+
 - GIT_HOOK_BRANCH_VALIDATE: Branch name validation mode (e.g., `jira`) or `false` to disable
 - GIT_HOOK_FOOTER_APPEND: Append a footer to commit messages when goalie allows (true/false)
 - GIT_HOOK_FOOTER_SENTINEL: Required when footer append is enabled — a unique first-line sentinel to prevent duplicates
@@ -255,7 +251,8 @@ NOTE: To build without signing the gem set `SKIP_GEM_SIGNING` to any value in th
 3. Run `bundle exec kettle-release`.
 4. Stay awake and monitor the release process for any errors, and answer any prompts.
 
-#### Manual process
+<details markdown="1">
+<summary>Manual process</summary>
 
 1. Run `bin/setup && bin/rake` as a "test, coverage, & linting" sanity check
 2. Update the version number in `version.rb`, and ensure `CHANGELOG.md` reflects changes
@@ -283,6 +280,8 @@ NOTE: To build without signing the gem set `SKIP_GEM_SIGNING` to any value in th
 14. Run `bundle exec rake release` which will create a git tag for the version,
     push git commits and tags, and push the `.gem` file to the gem host configured in the gemspec.
 
+</details>
+
 The automated `kettle-release` flow runs the build and release tasks with a
 temporary `BUNDLE_LOCKFILE`. Bundler can rewrite a tracked lockfile while
 reconciling the host platform even after the release lockfile has been
@@ -293,49 +292,27 @@ this with `BUNDLE_FROZEN=true`: frozen mode fails when Bundler needs that
 reconciliation.
 
 [📜src-gl]: https://gitlab.com/ruby-oauth/oauth2
-
 [📜src-cb]: https://codeberg.org/ruby-oauth/oauth2
-
 [📜src-gh]: https://github.com/ruby-oauth/oauth2
-
 [🧪build]: https://github.com/ruby-oauth/oauth2/actions
-
 [🤝conduct]: https://github.com/ruby-oauth/oauth2/blob/main/CODE_OF_CONDUCT.md
-
 [🖐contrib-rocks]: https://contrib.rocks
-
 [🖐contributors]: https://github.com/ruby-oauth/oauth2/graphs/contributors
-
 [🚎contributors-gl]: https://gitlab.com/ruby-oauth/oauth2/-/graphs/main
-
 [🖐contributors-img]: https://contrib.rocks/image?repo=ruby-oauth/oauth2
-
 [💎gem-coop]: https://gem.coop
-
 [🔒️rubygems-security-guide]: https://guides.rubygems.org/security/#building-gems
-
 [🔒️rubygems-checksums-pr]: https://github.com/rubygems/rubygems/pull/6022
-
 [🔒️rubygems-guides-pr]: https://github.com/rubygems/guides/pull/325
-
 [💎stone_checksums]: https://github.com/galtzo-floss/stone_checksums
-
 [📗keep-changelog]: https://keepachangelog.com/en/1.0.0/
-
 [📗keep-changelog-img]: https://img.shields.io/badge/keep--a--changelog-1.0.0-FFDD67.svg?style=flat
-
 [📌semver-breaking]: https://github.com/semver/semver/issues/716#issuecomment-869336139
-
 [📌major-versions-not-sacred]: https://tom.preston-werner.com/2022/05/23/major-version-numbers-are-not-sacred.html
-
 [🚎appraisal2]: https://github.com/appraisal-rb/appraisal2
-
 [🏃‍♂️runner-tool-cache]: https://github.com/ruby/ruby-builder/releases/tag/toolcache
-
 [✉️discord-invite]: https://discord.gg/3qme4XHNKN
-
 [✉️discord-invite-img]: https://img.shields.io/discord/1373797679469170758?style=flat&logo=discord
-
 [✉️ruby-forum]: https://www.rubyforum.org/tag/oauth2
-
 [✉️ruby-forum-img]: https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&style=flat&logo=discourse&label=Ruby%20Users%20Forum
+[🖇cloudroom]: https://go.cloudroom.dev/u9f53f181a
