@@ -2,7 +2,6 @@
 *~
 .bundle
 .rvmrc
-Gemfile.lock
 coverage/*
 log/*
 measurement/*
