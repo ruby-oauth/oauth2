@@ -1,5 +1,6 @@
 --plugin fence
 -e yard/fence/hoist.rb
+--plugin galtzo
 --plugin yaml
 --plugin junk
 --plugin relative_markdown_links

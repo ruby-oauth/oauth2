@@ -10,6 +10,7 @@ sponsors:
   since: '2025-08-01'
   until: '2027-12-31'
   description: ruby-oauth/oauth2
+  kind: financial
 - name: GitHub
   target_href: https://github.com
   since: '2026-12-01'
@@ -18,6 +19,7 @@ sponsors:
 - name: HealthSherpa
   target_href: https://healthsherpa.com
   description: GitHub Sponsors => @pboling (maintainer)
+  kind: financial
 - name: Microsoft
   target_href: https://opensource.microsoft.com
   since: '2026-03-01'
@@ -27,7 +29,9 @@ sponsors:
   target_href: https://serpapi.com
   since: '2026-08-01'
   description: ruby-oauth org
+  kind: financial
 - name: Sonar (Tidelift)
   target_href: https://www.sonarsource.com
   until: '2026-12-31'
   description: oauth, oauth2, snaky_hash, version_gem · via Tidelift
+  kind: financial

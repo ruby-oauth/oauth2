@@ -58,10 +58,15 @@ mise exec -C /path/to/project -- env K_JEM_TEMPLATING=true kettle-jem template -
   ```bash
   SKIP_GEM_SIGNING=true gem build *.gemspec && gem install --force *.gem
   ```
-- Release: `bin/kettle-pre-release` then `bin/kettle-release` (see `CONTRIBUTING.md`).
+- Release: `bin/kettle-pre-release` then `bin/kettle-release` (see `CONTRIBUTING.md`). Only propose or cut a release when `CHANGELOG.md` has at least one entry under `## [Unreleased]`.
 
 ## Conventions & Pitfalls
 
+- **Changelog & Releases:** every user-facing change (behavior, public API, CLI, config, dependencies or supported platforms, observable bug fixes) **MUST** add an entry under `## [Unreleased]` in `CHANGELOG.md` in the same PR, using the appropriate Keep a Changelog section (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`). **Always update `CHANGELOG.md` via `kettle-changelog`** (the only approved method — never hand-edit `CHANGELOG.md`):
+  ```bash
+  mise exec -C /path/to/project -- bundle exec kettle-changelog --add-unreleased-entry --section Changed --entry "Describe the user-facing change"
+  ```
+  Purely internal changes (tests, CI, refactors with no observable effect) need no entry. Releases exist to ship user-facing changes: never propose or cut a release when `## [Unreleased]` is empty, and when an issue or PR calls for a release, ensure the matching `CHANGELOG.md` entry already exists or is added in the PR.
 - **Loading (`autoload` vs `require` / `version.rb`):** for gems with `required_ruby_version >= 3.2` (and single-threaded CLIs), prefer `autoload` with `$LOAD_PATH`-relative strings (not `__dir__`) for internal classes and modules; never mix `require_relative` with `autoload` for library code (CRuby Bug #15599). For multi-threaded library gems supporting Ruby `< 3.2` (especially `< 2.0`, where `autoload` was not thread-safe) or TruffleRuby (`truffleruby#2431`), use eager `require_relative` (`require` on Ruby `< 1.9.2`) instead of `autoload`. In all cases, keep `kettle-jem`'s template-managed `version.rb` / `version_gem.rb` loading (`require_relative "<gem>/version"`) as generated.
 - **Freeze blocks:** wrap custom code in templated files with `# kettle-jem:freeze` / `# kettle-jem:unfreeze` to preserve it across template runs.
 - **Forward compatibility:** all constructors and public API methods accepting keyword arguments **MUST** end with `**options`.

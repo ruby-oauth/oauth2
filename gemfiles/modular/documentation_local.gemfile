@@ -49,7 +49,7 @@ else
   require "nomono/bundler"
 end
 
-local_gems = ["yard-fence", "yard-timekeeper", "yard-yaml"]
+local_gems = ["yard-fence", "yard-galtzo", "yard-timekeeper", "yard-yaml"]
 declared_gems = instance_variable_get(:@dependencies).to_a.map(&:name)
 local_gems_to_eval = local_gems - [] - declared_gems
 
