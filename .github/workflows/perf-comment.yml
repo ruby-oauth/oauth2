@@ -49,7 +49,7 @@ jobs:
           path: ${{ runner.temp }}/report
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+      - uses: appraisal-rb/setup-ruby-flash@1c8e0eda57156689b08781674fdca1d913f3c03f # v2.18
         if: steps.report.outcome == 'success'
         with:
           ruby-version: ruby

@@ -1,0 +1,39 @@
+# kettle-sponsors configuration. Managed independently of kettle-jem.
+server:
+  url: https://logos.galtzo.com
+  asset_root: assets/images/sponsors
+readme:
+  shields_anchor: "#corporate-sponsorship"
+sponsors:
+- name: Alpha-Omega
+  target_href: https://alpha-omega.dev
+  since: '2026-08-29'
+  until: '2027-12-31'
+  description: ruby-oauth/oauth2
+  kind: financial
+  logo: https://alpha-omega.dev/wp-content/uploads/sites/22/2023/05/logo.svg
+- name: GitHub
+  target_href: https://github.com
+  since: '2026-08-29'
+  description: Donated "Copilot Max" plan
+  kind: services
+  logo: https://github.githubassets.com/images/modules/logos_page/GitHub-Logo.png
+- name: HealthSherpa
+  target_href: https://healthsherpa.com
+  description: GitHub Sponsors => @pboling (maintainer)
+  kind: financial
+- name: Microsoft
+  target_href: https://opensource.microsoft.com
+  since: '2026-03-01'
+  description: Azure compute resources
+  kind: compute
+- name: SerpApi
+  target_href: https://serpapi.com
+  since: 2026-08
+  description: ruby-oauth org
+  kind: financial
+- name: Sonar (Tidelift)
+  target_href: https://www.sonarsource.com
+  until: '2026-12-31'
+  description: oauth, oauth2, snaky_hash, version_gem · via Tidelift
+  kind: financial

@@ -14,6 +14,8 @@ eval_gemfile("modular/uri/truffleruby_23_0.gemfile")
 
 eval_gemfile("modular/x_std_libs/r3.1/libs.gemfile")
 
+eval_gemfile("modular/rspec_junit_formatter/r3.2/v0.6.gemfile")
+
 eval_gemfile("modular/faraday_v2.gemfile")
 
 eval_gemfile("modular/hashie_v5.gemfile")

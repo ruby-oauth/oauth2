@@ -134,22 +134,26 @@ jobs:
               fi
             done
           }
+          head_ruby=$(ruby_of HEAD)
           ruby=
           if [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then
             ruby=$(ruby_of "$base")
-            [ "$ruby" = "$(ruby_of HEAD)" ] && ruby=
+            [ "$ruby" = "$head_ruby" ] && ruby=
           fi
+          echo "head_ruby=$head_ruby" >> "$GITHUB_OUTPUT"
           echo "ruby=$ruby" >> "$GITHUB_OUTPUT"
 
       - name: Setup the baseline's Ruby
         id: baseline-ruby
         if: steps.baseline.outputs.ruby != ''
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: appraisal-rb/setup-ruby-flash@1c8e0eda57156689b08781674fdca1d913f3c03f # v2.18
         with:
           ruby-version: ${{ steps.baseline.outputs.ruby }}
           # The bundle for this Ruby too, which the baseline's workers load.
           # (Gems installed for one Ruby version don't load on another.)
           bundler-cache: true
+          manual-compatibility-bundle: true
+          gem-install-retries: 7
 
       - name: Link the baseline's Ruby where Duel finds it
         if: steps.baseline.outputs.ruby != ''
@@ -159,11 +163,16 @@ jobs:
           mkdir -p ~/.rubies
           ln -sfn "$PREFIX" ~/.rubies/ruby-"$("$PREFIX/bin/ruby" -e 'print RUBY_VERSION')"
 
-      # The candidate's Ruby, from its version file (the same one Duel reads)
+      # The candidate's Ruby, extracted from HEAD's version file by ruby_of
+      # above (same file Duel reads, scoped to [tools] in mise.toml so task
+      # lines mentioning ruby cannot corrupt setup-ruby-flash's default parser).
       - name: Setup Ruby & RubyGems
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: appraisal-rb/setup-ruby-flash@1c8e0eda57156689b08781674fdca1d913f3c03f # v2.18
         with:
+          ruby-version: ${{ steps.baseline.outputs.head_ruby || 'default' }}
           bundler-cache: true
+          manual-compatibility-bundle: true
+          gem-install-retries: 7
 
       # Against the branch it targets for a pull request, the queue's base
       # for a merge queue, what was there before for a push (or as

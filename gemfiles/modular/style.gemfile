@@ -12,7 +12,7 @@
 gem "reek", "~> 6.6", ">= 6.6.0"
 
 platform :mri do
-  gem "appraisal2-rubocop", "~> 1.0", ">= 1.0.5", require: false
+  gem "appraisal2-rubocop", "~> 1.0", ">= 1.0.8", require: false
   gem "rubocop-gradual", "~> 0.4", ">= 0.4.0"
   gem "rubocop-minitest", "~> 0.41", ">= 0.41.0"
   if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.3.0")
