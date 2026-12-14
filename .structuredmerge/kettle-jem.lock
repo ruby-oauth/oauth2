@@ -8,12 +8,54 @@ template_state:
     last_entry_date: '2026-12-13'
   maintenance_changelog:
     kettle-jem/template:
+    - ".git-hooks/commit-msg"
+    - ".git-hooks/commit-subjects-goalie.txt"
+    - ".github/COPILOT_INSTRUCTIONS.md"
     - ".github/copilot_instructions.md"
+    - ".github/workflows/coverage.yml"
+    - ".github/workflows/current.yml"
+    - ".github/workflows/dep-heads.yml"
+    - ".github/workflows/heads.yml"
+    - ".github/workflows/jruby-10.0.yml"
+    - ".github/workflows/jruby.yml"
+    - ".github/workflows/locked_deps.yml"
+    - ".github/workflows/macos.yml"
+    - ".github/workflows/opencollective.yml"
+    - ".github/workflows/perf-comment.yml"
+    - ".github/workflows/perf.yml"
+    - ".github/workflows/platforms.yml"
+    - ".github/workflows/ruby-2.4.yml"
+    - ".github/workflows/ruby-2.5.yml"
+    - ".github/workflows/ruby-2.6.yml"
+    - ".github/workflows/ruby-2.7.yml"
+    - ".github/workflows/ruby-3.0.yml"
+    - ".github/workflows/ruby-3.1.yml"
+    - ".github/workflows/ruby-3.2.yml"
+    - ".github/workflows/ruby-3.3.yml"
+    - ".github/workflows/ruby-3.4.yml"
+    - ".github/workflows/sponsor-badges.yml"
+    - ".github/workflows/style.yml"
+    - ".github/workflows/templating.yml"
+    - ".github/workflows/truffle.yml"
+    - ".github/workflows/truffleruby-33.0.yml"
+    - ".github/workflows/unlocked_deps.yml"
+    - ".github/workflows/windows.yml"
     - ".kettle/drift.lock"
     - ".kettle/sponsors.yml"
     - ".structuredmerge/kettle-jem.yml"
+    - ".yardopts"
+    - AGENTS.md
     - Appraisal.root.gemfile
+    - Appraisals
+    - CODE_OF_CONDUCT.md
+    - CONTRIBUTING.md
+    - FUNDING.md
     - Gemfile
+    - LICENSE.md
+    - README.md
+    - RUBOCOP.md
+    - Rakefile
+    - SECURITY.md
     - gemfiles/modular/changelog.gemfile
     - gemfiles/modular/coverage.gemfile
     - gemfiles/modular/coverage_local.gemfile
