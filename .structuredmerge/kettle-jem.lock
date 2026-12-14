@@ -55,6 +55,7 @@ template_state:
     - CONTRIBUTING.md
     - FUNDING.md
     - Gemfile
+    - Gemfile.lock
     - LICENSE.md
     - README.md
     - Rakefile
