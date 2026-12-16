@@ -77,6 +77,7 @@ template_state:
     - gemfiles/modular/x_std_libs.gemfile
     - gemfiles/modular/x_std_libs/r2.3/libs.gemfile
     - oauth2.gemspec
+    - sig/oauth2.rbs
   config_defaults:
     patterns:
     - path: certs/**
