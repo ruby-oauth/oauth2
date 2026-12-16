@@ -77,7 +77,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Ruby & RubyGems
-        uses: appraisal-rb/setup-ruby-flash@ebd0a808575303c9a095ada62f54eb34ebc373a8 # v2.17
+        uses: appraisal-rb/setup-ruby-flash@1c8e0eda57156689b08781674fdca1d913f3c03f # v2.18
         with:
           ruby-version: ${{ matrix.ruby }}
           rubygems: ${{ matrix.rubygems }}
