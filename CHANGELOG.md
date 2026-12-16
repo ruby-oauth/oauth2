@@ -65,6 +65,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Deprecated
 
+- `OAuth2::Client#revoke_token` (and `OAuth2::AccessToken#revoke`) default `token_method: :post_with_query_string` is deprecated and will change to `:post` in v2.2.0 (per RFC 7009). Pass `token_method: :post` (recommended) or `token_method: :post_with_query_string` explicitly to silence the deprecation warning.
+
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
