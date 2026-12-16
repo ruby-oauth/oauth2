@@ -241,7 +241,7 @@ You may need to set `snaky: false`. See inline documentation for more info.
     #
     # @param [Hash] params additional parameters to be sent during revocation
     # @option params [String, Symbol, nil] :token_type_hint ('access_token' or 'refresh_token') hint about which token to revoke
-    # @option params [Symbol] :token_method (:post_with_query_string) overrides OAuth2::Client#options[:token_method]
+    # @option params [Symbol] :token_method (:post_with_query_string) overrides OAuth2::Client#options[:token_method] (deprecated default; will change to :post in v2.2.0 per RFC 7009)
     #
     # @yield [req] The block is passed the request being made, allowing customization
     # @yieldparam [Faraday::Request] req The request object that can be modified

@@ -1765,7 +1765,27 @@ RSpec.describe OAuth2::Client do
         }.not_to raise_error
       end
 
-      it "submits params in request body" do
+      it "warns once per client when token_method is omitted and preserves query-string default" do
+        client = stubbed_client do |stub|
+          stub.post("/oauth/revoke") do |req|
+            expect(req.params["token"]).to eq(token)
+            expect(req.params["token_type_hint"]).to eq("access_token")
+            expect(req.body).to be_empty
+
+            [200, {"Content-Type" => "application/json"}, ""]
+          end
+        end
+
+        expect {
+          client.revoke_token(token, "access_token")
+        }.to output(/revoke_token.*deprecated.*v2\.2\.0/).to_stderr
+
+        expect {
+          client.revoke_token(token, "access_token")
+        }.not_to output.to_stderr
+      end
+
+      it "submits params in request body without warning when token_method is :post" do
         client = stubbed_client do |stub|
           stub.post("/oauth/revoke") do |req|
             expect(req.body[:token]).to eq(token)
@@ -1775,7 +1795,41 @@ RSpec.describe OAuth2::Client do
           end
         end
 
-        client.revoke_token(token, "access_token", token_method: :post)
+        expect {
+          client.revoke_token(token, "access_token", token_method: :post)
+        }.not_to output.to_stderr
+      end
+
+      it "silences the warning when token_method is explicitly :post_with_query_string" do
+        client = stubbed_client do |stub|
+          stub.post("/oauth/revoke") do |req|
+            expect(req.params["token"]).to eq(token)
+            expect(req.body).to be_empty
+
+            [200, {"Content-Type" => "application/json"}, ""]
+          end
+        end
+
+        expect {
+          client.revoke_token(token, nil, token_method: :post_with_query_string)
+        }.not_to output.to_stderr
+      end
+
+      it "honors string key 'token_method' without mutating caller params or warning" do
+        client = stubbed_client do |stub|
+          stub.post("/oauth/revoke") do |req|
+            expect(req.body[:token]).to eq(token)
+            expect(req.params).to be_empty
+
+            [200, {"Content-Type" => "application/json"}, ""]
+          end
+        end
+
+        caller_params = {"token_method" => :post}
+        expect {
+          client.revoke_token(token, nil, caller_params)
+        }.not_to output.to_stderr
+        expect(caller_params).to eq({"token_method" => :post})
       end
 
       it "has status 200" do
