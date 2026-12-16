@@ -326,7 +326,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
-    nomono (1.1.25)
+    nomono (1.1.26)
       version_gem (~> 1.1, >= 1.1.17)
     openssl (4.1.0)
     ostruct (0.6.3)
@@ -693,7 +693,7 @@ DEPENDENCIES
   kramdown-parser-gfm (~> 1.1)
   mutex_m (~> 0.2)
   nkf (~> 0.2)
-  nomono (~> 1.1, >= 1.1.25)
+  nomono (~> 1.1, >= 1.1.26)
   oauth2!
   ostruct (~> 0.6, >= 0.6.1)
   rake (~> 13.0)
@@ -820,7 +820,7 @@ CHECKSUMS
   nokogiri (1.19.7-x86_64-darwin) sha256=508e81e8c5f84aaa240dce981bf1c43faae60808726f0ce7024ee92effc5cafe
   nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
   nokogiri (1.19.7-x86_64-linux-musl) sha256=464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546
-  nomono (1.1.25) sha256=5376cdc9d04ea9a22333bca402db027b6fcbfa8a4db80c753fdc887d2a3483ab
+  nomono (1.1.26) sha256=72c4770ed0bae7607084473c1605491c71d2222af8d3af7bfbf27729d71a010e
   oauth2 (2.1.0)
   openssl (4.1.0) sha256=b5e2d34361ff57a5d8d66ca998da106c07810af57c95b840a470edd65bf2f207
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912

@@ -21,7 +21,7 @@ gemspec
 gem "kettle-family", "~> 1.3", ">= 1.3.81"
 
 # Local workspace dependency wiring for *_local.gemfile overrides
-gem "nomono", "~> 1.1", ">= 1.1.25", require: false # ruby >= 3.2.0
+gem "nomono", "~> 1.1", ">= 1.1.26", require: false # ruby >= 3.2.0
 
 # Direct sibling dependencies (env-switched via RUBY_OAUTH_DEV)
 direct_sibling_gems = %w[
@@ -43,7 +43,7 @@ if direct_sibling_gems.any? &&
   # Bootstrapping nomono here cannot rely on a plain `gem "nomono", ...` line.
   # Bundler records that dependency during Gemfile evaluation, but it does not
   # activate that exact version before the immediate `require "nomono/bundler"`.
-  nomono_activation_requirements = ["~> 1.1", ">= 1.1.25"]
+  nomono_activation_requirements = ["~> 1.1", ">= 1.1.26"]
   nomono_requirement = Gem::Requirement.new(nomono_activation_requirements)
   nomono_already_activated = Gem.loaded_specs["nomono"]
   nomono_eval_gemfile = Array(instance_variable_get(:@gemfiles)).first
