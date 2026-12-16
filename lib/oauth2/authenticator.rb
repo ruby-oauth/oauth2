@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "base64"
+require "uri"
 
 module OAuth2
   # Builds and applies client authentication to token and revoke requests.
@@ -52,13 +53,15 @@ module OAuth2
     end
 
     class << self
-      # Encodes a Basic Authorization header value for the provided credentials.
+      # Form-encode each credential before joining them with the Basic auth separator.
       #
+      # @see https://datatracker.ietf.org/doc/html/rfc6749#section-2.3.1
       # @param [String] user The client identifier
       # @param [String] password The client secret
       # @return [String] The value to use for the Authorization header
       def encode_basic_auth(user, password)
-        "Basic #{Base64.strict_encode64("#{user}:#{password}")}"
+        credentials = [user, password].map { |value| URI.encode_www_form_component(value) }
+        "Basic #{Base64.strict_encode64(credentials.join(":"))}"
       end
     end
 
