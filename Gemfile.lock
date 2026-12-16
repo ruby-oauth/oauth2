@@ -22,8 +22,8 @@ GEM
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    anonymous_loader (0.1.5)
-      version_gem (~> 1.1, >= 1.1.17)
+    anonymous_loader (0.1.6)
+      version_gem (~> 1.1, >= 1.1.18)
     ansi (1.6.1)
       logger
     appraisal2 (3.2.9)
@@ -185,8 +185,6 @@ GEM
       ruby-progressbar (~> 1.13)
       tty-progressbar (~> 0.18)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-drift (1.0.26)
-      version_gem (~> 1.1, >= 1.1.17)
     kettle-family (1.3.82)
       ast-crispr (>= 7.1.11, < 9)
       ast-crispr-ruby-prism (>= 7.1.10, < 9)
@@ -251,10 +249,6 @@ GEM
       simplecov-console (~> 0.9, >= 0.9.5)
       simplecov-rcov (~> 0.3, >= 0.3.7)
       simplecov_lcov_formatter (~> 0.9, >= 0.9.0)
-      version_gem (~> 1.1, >= 1.1.17)
-    kettle-sponsors (2.0.7)
-      ast-crispr (>= 7.1.22, < 9)
-      ast-crispr-markdown-markly (>= 7.1.22, < 9)
       version_gem (~> 1.1, >= 1.1.17)
     kettle-test (2.0.37)
       appraisal2 (~> 3.0, >= 3.0.6)
@@ -554,7 +548,7 @@ GEM
       version_gem (~> 1.1, >= 1.1.15)
     stone_checksums (1.0.13)
       version_gem (~> 1.1, >= 1.1.17)
-    stringio (3.2.1)
+    stringio (3.2.2)
     strings-ansi (0.2.0)
     strscan (3.2.0)
     structuredmerge-core (0.5.0)
@@ -610,7 +604,7 @@ GEM
       version_gem (~> 1.1, >= 1.1.17)
     unicode-display_width (2.6.0)
     uri (1.1.3)
-    version_gem (1.1.17)
+    version_gem (1.1.18)
     webrick (1.9.2)
     yaml-converter (0.2.10)
       hexapdf (>= 1.8, < 2)
@@ -677,11 +671,8 @@ DEPENDENCIES
   json (>= 2, < 3)
   kettle-changelog (~> 1.0, >= 1.0.30)
   kettle-dev (~> 3.1, >= 3.1.50)
-  kettle-drift (~> 1.0, >= 1.0.26)
   kettle-family (~> 1.3, >= 1.3.82)
-  kettle-jem (~> 8.0, >= 8.0.6)
   kettle-soup-cover (~> 3.0, >= 3.0.23)
-  kettle-sponsors (~> 2.0, >= 2.0.7)
   kettle-test (~> 2.0, >= 2.0.37)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
@@ -711,7 +702,6 @@ DEPENDENCIES
   standard (~> 1.57, >= 1.57.0)
   stone_checksums (~> 1.0, >= 1.0.13)
   stringio (>= 3.2.0)
-  tree_sitter_language_pack (>= 1.16.2, < 3)
   turbo_tests2 (~> 4.0, >= 4.0.4)
   webrick (~> 1.9)
   yaml-converter (~> 0.2, >= 0.2.10)
@@ -726,7 +716,7 @@ DEPENDENCIES
 
 CHECKSUMS
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
-  anonymous_loader (0.1.5) sha256=c96a4a1b5f49f320037fae63e931ac15b3823686e4f0ee6f24f75a0ade4227cb
+  anonymous_loader (0.1.6) sha256=488e71cc493bdd0e931379c2ec3e1d0d7e5bf0f7901a8f58504cef29136aabad
   ansi (1.6.1) sha256=0465a830a375a15f513096d7bbc1ff9fd49e5db94b6c598e5c25e63d1f3e55a9
   appraisal2 (3.2.9) sha256=0d4605c24cd9e5a85a44dcc8d8a156285578a8347cca42fe1132743be48e573b
   appraisal2-rubocop (1.0.8) sha256=17fe50a2469b5be11014c6fd773b8da163fc97ac7a72fa642c6c2da0a0500825
@@ -783,14 +773,12 @@ CHECKSUMS
   kettle-changelog (1.0.30) sha256=4a93112384fe925960e1ae7848d8934cc772169b5f9f43e0bb2a6923e24beb25
   kettle-deps-floor (0.1.10) sha256=8a00b5b5f8718abe11b20a5c7b2c35be7d662eb7209bae01ef70c987e30ea414
   kettle-dev (3.1.50) sha256=4edbc0f501adab9e7beaa58b3fbc33d4ef94832da18ef44ee56f2590eda592d4
-  kettle-drift (1.0.26)
   kettle-family (1.3.82) sha256=6021183253fe3f33b027e7fd6f42eecc9145f05c03687e3f68053fba3b35dc3a
   kettle-gha-pins (0.3.28) sha256=818ae35b02acb0dec62f495c7e29a88723a62c4717461a4a874e87fa4a71aaae
   kettle-jem (8.0.6) sha256=03d02fe07323b3012918cd734f0607ce7ea06d7413352bb20d8d9bc5ed3fec82
   kettle-ndjson (0.1.32) sha256=98c5804b90d4e95ee9b138d1d863a1fcdaa6a7c601432ddf458b1688802b9d63
   kettle-rb (0.1.29) sha256=9494b96bc4b5f0cdb9cf800e27922f5ce072cb81b48a299639c7ad936c49ff54
   kettle-soup-cover (3.0.23) sha256=d98d9779f2eb8a3a8fc1a4a6b87b4a2454121d6800af233cc54e78fd195c2416
-  kettle-sponsors (2.0.7)
   kettle-test (2.0.37) sha256=ef404eeffeccc56f6d73baf2fe991d61dde89fb5f2fb106b1194986ba516f25f
   kettle-wash (0.1.21) sha256=34384d4731c65e5bc8e10477042e8b08d400d569650485415775417404a024cf
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
@@ -903,7 +891,7 @@ CHECKSUMS
   standard-rspec (0.5.1) sha256=94c6a0c94f6d303867df5cc403a0d4994cf0d72973e86c0a0c82e3b89843989a
   standard-rubocop-lts (2.0.15) sha256=d5a521a2f6fb78a7a8e784c739bb6b73654682045a00a2043c65cc4d13aed777
   stone_checksums (1.0.13) sha256=d8f8ea6527b10ca2daa7dd0f8da4f805a7596b77169e9060eb77821a518728aa
-  stringio (3.2.1) sha256=17054ab1d455bb13c07c4cc7af0b71ceb849fe589320faf5cf5f3a2bc9a928aa
+  stringio (3.2.2) sha256=19ce388e43850eb4b346472acaa6c273913329216e3f2c971cb832a618aef9e8
   strings-ansi (0.2.0) sha256=90262d760ea4a94cc2ae8d58205277a343409c288cbe7c29416b1826bd511c88
   strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
   structuredmerge-core (0.5.0) sha256=1728d65b0202cb89f545c2b58ce12f6e48aaa8d6c4738d1ad9af4333d83ed9ef
@@ -927,7 +915,7 @@ CHECKSUMS
   turbo_tests2 (4.0.4) sha256=df5d1178afc467f2b5b91e64ba371fbb9b8bc51afb611bb0f168a27beb89768a
   unicode-display_width (2.6.0) sha256=12279874bba6d5e4d2728cef814b19197dbb10d7a7837a869bab65da943b7f5a
   uri (1.1.3) sha256=7b986f923a60080ee7ca286604c8649f22a9f29a96792e1d18e72fab40cef1bc
-  version_gem (1.1.17) sha256=70420b9675fbb77a7e7e7eb8ed6580dd4dd25be53b1454c1a79cc18f3c5a8dfd
+  version_gem (1.1.18) sha256=d4ae3e6ce2a172c92c3a3c9bc3a38930569b73b51aee762a91c83f9fe7a793b5
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
   yaml-converter (0.2.10) sha256=4a63ff3b9be2b3552fc22d262e0401650e266493076823adb79d391f713781b0
   yaml-merge (8.0.4) sha256=0eddf7db3499d012aa1d65991311ecd39af46f0a69ef8bd9e3568f1b529ecc7a
