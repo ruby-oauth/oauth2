@@ -185,8 +185,6 @@ GEM
       ruby-progressbar (~> 1.13)
       tty-progressbar (~> 0.18)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-drift (1.0.25)
-      version_gem (~> 1.1, >= 1.1.17)
     kettle-family (1.3.81)
       ast-crispr (>= 7.1.11, < 9)
       ast-crispr-ruby-prism (>= 7.1.10, < 9)
@@ -252,10 +250,6 @@ GEM
       simplecov-rcov (~> 0.3, >= 0.3.7)
       simplecov_lcov_formatter (~> 0.9, >= 0.9.0)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-sponsors (2.0.6)
-      ast-crispr (>= 7.1.22, < 9)
-      ast-crispr-markdown-markly (>= 7.1.22, < 9)
-      version_gem (~> 1.1, >= 1.1.17)
     kettle-test (2.0.36)
       appraisal2 (~> 3.0, >= 3.0.6)
       backports (~> 3.0)
@@ -320,7 +314,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
-    nomono (1.1.25)
+    nomono (1.1.26)
       version_gem (~> 1.1, >= 1.1.17)
     openssl (4.1.0)
     ostruct (0.6.3)
@@ -677,17 +671,14 @@ DEPENDENCIES
   json (>= 2, < 3)
   kettle-changelog (~> 1.0, >= 1.0.29)
   kettle-dev (~> 3.1, >= 3.1.49)
-  kettle-drift (~> 1.0, >= 1.0.25)
   kettle-family (~> 1.3, >= 1.3.81)
-  kettle-jem (~> 8.0, >= 8.0.5)
   kettle-soup-cover (~> 3.0, >= 3.0.22)
-  kettle-sponsors (~> 2.0, >= 2.0.6)
   kettle-test (~> 2.0, >= 2.0.36)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
   mutex_m (~> 0.2)
   nkf (>= 0.3)
-  nomono (~> 1.1, >= 1.1.25)
+  nomono (~> 1.1, >= 1.1.26)
   oauth2!
   ostruct (~> 0.6, >= 0.6.1)
   rake (~> 13.0)
@@ -711,7 +702,6 @@ DEPENDENCIES
   standard (~> 1.57, >= 1.57.0)
   stone_checksums (~> 1.0, >= 1.0.13)
   stringio (>= 3.2.0)
-  tree_sitter_language_pack (>= 1.16.2, < 3)
   turbo_tests2 (~> 4.0, >= 4.0.4)
   webrick (~> 1.9)
   yaml-converter (~> 0.2, >= 0.2.10)
@@ -783,14 +773,12 @@ CHECKSUMS
   kettle-changelog (1.0.29) sha256=3e2674abf362d907bd7d29bbfaadbb95fbe117c5a2b32d5bad1a2aa1518c6230
   kettle-deps-floor (0.1.9) sha256=96921ebbceb66a698a161087769b9ed53a8be633a18635789f08644ec93d9f14
   kettle-dev (3.1.49) sha256=624383477ebf54115473ef93df93b76d54b3ab6dac5ece2d75a78a6082ec4ae6
-  kettle-drift (1.0.25)
   kettle-family (1.3.81) sha256=edf07025709fd3f72e36b34bd2ee60374926c8f3bd827986a8e2d22dcc0ab983
   kettle-gha-pins (0.3.27) sha256=7a66ea4092e1a4c777c3a7f8830e8d71eaf0ed7cc775d1488de92a2c4fc80627
   kettle-jem (8.0.5) sha256=145522781a05f1a30bfa089c094a9e7c1bc5c101e8a73c8d44ab616104170afa
   kettle-ndjson (0.1.31) sha256=b640bdfc291512db34acb4ee24135d1e84a0c27a6af780fa1dd868d671efc687
   kettle-rb (0.1.28) sha256=98c48c4dd987b91616cbbf1c3eca13085d704b9157acc7a2bcf9391a48310529
   kettle-soup-cover (3.0.22) sha256=7d61a85948de27c6abacbfcb3249da5d7df85d0651119555361dcdf6ee5a0887
-  kettle-sponsors (2.0.6)
   kettle-test (2.0.36) sha256=4fb6e3949c89fa618fc251c982bbbccccc720b051933f431622a45b39082f668
   kettle-wash (0.1.20) sha256=a18cf3544df26ab1e852c18986e1c919ddc0daf081a0f6e3f08d66e4e9d8c0c0
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
@@ -818,7 +806,7 @@ CHECKSUMS
   nokogiri (1.19.7-x86_64-darwin) sha256=508e81e8c5f84aaa240dce981bf1c43faae60808726f0ce7024ee92effc5cafe
   nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
   nokogiri (1.19.7-x86_64-linux-musl) sha256=464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546
-  nomono (1.1.25) sha256=5376cdc9d04ea9a22333bca402db027b6fcbfa8a4db80c753fdc887d2a3483ab
+  nomono (1.1.26) sha256=72c4770ed0bae7607084473c1605491c71d2222af8d3af7bfbf27729d71a010e
   oauth2 (1.4.12)
   openssl (4.1.0) sha256=b5e2d34361ff57a5d8d66ca998da106c07810af57c95b840a470edd65bf2f207
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
