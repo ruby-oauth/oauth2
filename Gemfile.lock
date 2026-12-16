@@ -10,7 +10,7 @@ GIT
 PATH
   remote: .
   specs:
-    oauth2 (2.1.0)
+    oauth2 (2.1.1)
       anonymous_loader (~> 0.1, >= 0.1.5)
       auth-sanitizer (~> 0.2, >= 0.2.5)
       faraday (>= 0.17.3, < 4.0)
@@ -26,8 +26,8 @@ GEM
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    anonymous_loader (0.1.5)
-      version_gem (~> 1.1, >= 1.1.17)
+    anonymous_loader (0.1.6)
+      version_gem (~> 1.1, >= 1.1.18)
     ansi (1.6.1)
       logger
     appraisal2 (3.2.9)
@@ -66,8 +66,8 @@ GEM
       ast-merge (= 8.0.4)
       token-resolver (~> 2.0, >= 2.0.10)
       version_gem (~> 1.1, >= 1.1.17)
-    auth-sanitizer (0.2.5)
-      version_gem (~> 1.1, >= 1.1.16)
+    auth-sanitizer (0.2.6)
+      version_gem (~> 1.1, >= 1.1.17)
     backports (3.25.3)
     base64 (0.3.0)
     bash-merge (8.0.4)
@@ -157,7 +157,7 @@ GEM
     geom2d (0.5.0)
     gitmoji-regex (2.0.19)
       version_gem (~> 1.1, >= 1.1.17)
-    hashie (5.2.0)
+    hashie (6.0.0)
       logger
     hexapdf (1.13.0)
       cmdparse (~> 3.0, >= 3.0.3)
@@ -533,9 +533,9 @@ GEM
       simplecov (>= 0.4.1)
     simplecov_lcov_formatter (0.9.0)
       simplecov (>= 0.18)
-    snaky_hash (2.0.9)
-      hashie (>= 0.1.0, < 6)
-      version_gem (~> 1.1, >= 1.1.16)
+    snaky_hash (2.0.10)
+      hashie (>= 0.1.0, < 7)
+      version_gem (~> 1.1, >= 1.1.18)
     sorbet-runtime (0.6.13766)
     stackprof (0.2.28)
     standard (1.57.0)
@@ -564,7 +564,7 @@ GEM
       version_gem (~> 1.1, >= 1.1.15)
     stone_checksums (1.0.13)
       version_gem (~> 1.1, >= 1.1.17)
-    stringio (3.2.1)
+    stringio (3.2.2)
     strings-ansi (0.2.0)
     strscan (3.2.0)
     structuredmerge-core (0.5.0)
@@ -620,7 +620,7 @@ GEM
       version_gem (~> 1.1, >= 1.1.17)
     unicode-display_width (2.6.0)
     uri (1.1.3)
-    version_gem (1.1.17)
+    version_gem (1.1.18)
     webrick (1.9.2)
     yaml-converter (0.2.10)
       hexapdf (>= 1.8, < 2)
@@ -727,7 +727,7 @@ DEPENDENCIES
 
 CHECKSUMS
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
-  anonymous_loader (0.1.5) sha256=c96a4a1b5f49f320037fae63e931ac15b3823686e4f0ee6f24f75a0ade4227cb
+  anonymous_loader (0.1.6) sha256=488e71cc493bdd0e931379c2ec3e1d0d7e5bf0f7901a8f58504cef29136aabad
   ansi (1.6.1) sha256=0465a830a375a15f513096d7bbc1ff9fd49e5db94b6c598e5c25e63d1f3e55a9
   appraisal2 (3.2.9) sha256=0d4605c24cd9e5a85a44dcc8d8a156285578a8347cca42fe1132743be48e573b
   appraisal2-rubocop (1.0.8) sha256=17fe50a2469b5be11014c6fd773b8da163fc97ac7a72fa642c6c2da0a0500825
@@ -738,7 +738,7 @@ CHECKSUMS
   ast-crispr-toml (8.0.4) sha256=c076473ed6d890538b7421904e0d958bcfebd3f25bfba157653fa2e998309a04
   ast-merge (8.0.4) sha256=d5f1af28ab9059a3c72b5bbf97971726c13a6ba43f246f43c39787ce896f29db
   ast-template (8.0.4) sha256=99020be3be68891ae9271eb0de518f1d082459179a6e0e6ef7f5bd4aff86c641
-  auth-sanitizer (0.2.5) sha256=eec0f5ee354931a1431be6f7025bc38d03db1731a2185726cbe6248e49bee177
+  auth-sanitizer (0.2.6) sha256=fa06cf71ec4e235374205471cd26c2f8d30156ae90d2483b48a1d622fa52e233
   backports (3.25.3) sha256=94298d32dc3c40ca15633b54e282780b49e2db0c045f602ea1907e4f63a17235
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bash-merge (8.0.4) sha256=854df2a39fc330c9404badcd8c68a8d139e572ecb0d814731412bb4466bc9bf0
@@ -778,7 +778,7 @@ CHECKSUMS
   gem_bench (2.0.8) sha256=b7a46b3b5cda1949678d6375292137793fd620e1cbea8d843d55cc12b1289a40
   geom2d (0.5.0) sha256=8e96336f4fcddfe5d7858b225744f6198b271b87d5ad5063fe07d6c01efbfb98
   gitmoji-regex (2.0.19) sha256=c4b01f86e675cfc1a3e469c4cf42cf0d4f1d721c792f24ea4079639550eb07fe
-  hashie (5.2.0) sha256=357a22635195c2e3911fbbc3de9a7d528843d1f42ab0aae02171048f16332d72
+  hashie (6.0.0) sha256=0896391e9fc7a259bfe02abbb1a026b3e142e2f464e10255261d50a0eda18e3e
   hexapdf (1.13.0) sha256=6bede163a035ffecab1718ceda4febb9a265b5246868230849dc849940410254
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
@@ -821,7 +821,7 @@ CHECKSUMS
   nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
   nokogiri (1.19.7-x86_64-linux-musl) sha256=464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546
   nomono (1.1.26) sha256=72c4770ed0bae7607084473c1605491c71d2222af8d3af7bfbf27729d71a010e
-  oauth2 (2.1.0)
+  oauth2 (2.1.1)
   openssl (4.1.0) sha256=b5e2d34361ff57a5d8d66ca998da106c07810af57c95b840a470edd65bf2f207
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   parallel (1.28.0) sha256=33e6de1484baf2524792d178b0913fc8eb94c628d6cfe45599ad4458c638c970
@@ -898,7 +898,7 @@ CHECKSUMS
   simplecov-console (0.9.5) sha256=b1108bcfff5f210143e2b8301698c367b01586f20d25a73e95475a5df6fc6ff6
   simplecov-rcov (0.3.7) sha256=372f50bf6df6b6350b7d0c840f2f8bdabe021861a43c26877b747c9ac96139fc
   simplecov_lcov_formatter (0.9.0) sha256=4c1839bb31dcf7a8f7a6474c94ed228aa03b994e9dd5e1965e58b4121b049bed
-  snaky_hash (2.0.9) sha256=e93e6ec80632f8c8c4a3fe6e25d51eaef253e0e58dc7100f0f8370320feb3128
+  snaky_hash (2.0.10) sha256=522fe2cc54979dde4455f1eb1f93ee158a0b31d172f1ce69cb26af61b9c73b76
   sorbet-runtime (0.6.13766) sha256=47ba1f1eb67431d3b427788a4bcf0a5cb3c71afbd5d5e7f6b6ed5ba7ab0e7ec9
   stackprof (0.2.28) sha256=4ec2ace02f386012b40ca20ef80c030ad711831f59511da12e83b34efb0f9a04
   standard (1.57.0) sha256=4a65ea92421fbaf77fb54da91e16093cf79b335b8f62c35aaa3dd714c8592858
@@ -907,7 +907,7 @@ CHECKSUMS
   standard-rspec (0.5.1) sha256=94c6a0c94f6d303867df5cc403a0d4994cf0d72973e86c0a0c82e3b89843989a
   standard-rubocop-lts (2.0.15) sha256=d5a521a2f6fb78a7a8e784c739bb6b73654682045a00a2043c65cc4d13aed777
   stone_checksums (1.0.13) sha256=d8f8ea6527b10ca2daa7dd0f8da4f805a7596b77169e9060eb77821a518728aa
-  stringio (3.2.1) sha256=17054ab1d455bb13c07c4cc7af0b71ceb849fe589320faf5cf5f3a2bc9a928aa
+  stringio (3.2.2) sha256=19ce388e43850eb4b346472acaa6c273913329216e3f2c971cb832a618aef9e8
   strings-ansi (0.2.0) sha256=90262d760ea4a94cc2ae8d58205277a343409c288cbe7c29416b1826bd511c88
   strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
   structuredmerge-core (0.5.0) sha256=1728d65b0202cb89f545c2b58ce12f6e48aaa8d6c4738d1ad9af4333d83ed9ef
@@ -931,7 +931,7 @@ CHECKSUMS
   turbo_tests2 (4.0.4) sha256=df5d1178afc467f2b5b91e64ba371fbb9b8bc51afb611bb0f168a27beb89768a
   unicode-display_width (2.6.0) sha256=12279874bba6d5e4d2728cef814b19197dbb10d7a7837a869bab65da943b7f5a
   uri (1.1.3) sha256=7b986f923a60080ee7ca286604c8649f22a9f29a96792e1d18e72fab40cef1bc
-  version_gem (1.1.17) sha256=70420b9675fbb77a7e7e7eb8ed6580dd4dd25be53b1454c1a79cc18f3c5a8dfd
+  version_gem (1.1.18) sha256=d4ae3e6ce2a172c92c3a3c9bc3a38930569b73b51aee762a91c83f9fe7a793b5
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
   yaml-converter (0.2.10) sha256=4a63ff3b9be2b3552fc22d262e0401650e266493076823adb79d391f713781b0
   yaml-merge (8.0.4) sha256=0eddf7db3499d012aa1d65991311ecd39af46f0a69ef8bd9e3568f1b529ecc7a
