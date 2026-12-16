@@ -109,6 +109,11 @@ RSpec.describe OAuth2::Authenticator do
         expect(output).to eq(headers: {"Authorization" => header})
       end
 
+      it "leaves form-safe characters alone and escapes a trailing newline" do
+        header = described_class.encode_basic_auth("aZ09*._-", "value\n")
+        expect(header).to eq("Basic #{Base64.strict_encode64("aZ09*._-:value%0A")}")
+      end
+
       it "does not overwrite existing credentials" do
         input = {headers: {"Authorization" => "Bearer abc123"}}
         output = subject.apply(input)

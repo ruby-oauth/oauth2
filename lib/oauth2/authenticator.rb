@@ -60,8 +60,11 @@ module OAuth2
       # @param [String] password The client secret
       # @return [String] The value to use for the Authorization header
       def encode_basic_auth(user, password)
-        credentials = [user, password].map { |value| URI.encode_www_form_component(value) }
-        "Basic #{Base64.strict_encode64(credentials.join(":"))}"
+        # Avoid copying credentials that form encoding would leave unchanged.
+        form_safe = /\A[a-zA-Z0-9*._-]*\z/
+        user = URI.encode_www_form_component(user) unless form_safe =~ user.to_s
+        password = URI.encode_www_form_component(password) unless form_safe =~ password.to_s
+        "Basic #{Base64.strict_encode64("#{user}:#{password}")}"
       end
     end
 
@@ -96,8 +99,8 @@ module OAuth2
     # @param [Hash] params Request parameters (may include :headers)
     # @return [Hash] Updated parameters with Authorization header
     def apply_basic_auth(params)
-      headers = params.fetch(:headers, {})
-      headers = basic_auth_header.merge(headers)
+      headers = basic_auth_header
+      headers.merge!(params[:headers]) if params.key?(:headers)
       params.merge(headers: headers)
     end
 
