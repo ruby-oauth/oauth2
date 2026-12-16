@@ -6,7 +6,7 @@
     [73, 66, 4, "Lint/Syntax: unexpected token tIDENTIFIER\n(Using Ruby 2.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)", 2087898353],
     [75, 13, 1, "Lint/Syntax: unexpected token tCOLON\n(Using Ruby 2.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)", 177567]
   ],
-  "spec/oauth2/client_spec.rb:3655469028": [
+  "spec/oauth2/client_spec.rb:4168455213": [
     [1716, 56, 50, "Lint/CopDirectiveSyntax: Unknown cop name `Style/BracesAroundHashParameters` (did you mean `Style/RedundantDoubleSplatHashBraces`?).", 1246087881],
     [1728, 51, 50, "Lint/CopDirectiveSyntax: Unknown cop name `Style/BracesAroundHashParameters` (did you mean `Style/RedundantDoubleSplatHashBraces`?).", 1246087881]
   ]

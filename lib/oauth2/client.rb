@@ -260,15 +260,13 @@ module OAuth2
     # @see https://datatracker.ietf.org/doc/html/rfc7009
     # @see https://datatracker.ietf.org/doc/html/rfc7009#section-2.1
     def revoke_token(token, token_type_hint = nil, params = {}, &block)
-      revoke_params = params.merge(token: token)
-      revoke_params[:token_type_hint] = token_type_hint if token_type_hint
+      revoke_params = params.dup
       unless revoke_params.key?(:token_method) || revoke_params.key?("token_method")
-        warn(
-          "OAuth2::Client#revoke_token default `token_method: :post_with_query_string` is deprecated and will change to `:post` in oauth2 v2.2.0 (per RFC 7009). " \
-            "Pass `token_method: :post` (recommended) or `token_method: :post_with_query_string` explicitly to silence this warning."
-        )
+        warn_deprecated_revoke_token_method unless defined?(@warned_revoke_token_method)
         revoke_params[:token_method] = :post_with_query_string
       end
+      revoke_params[:token] = token
+      revoke_params[:token_type_hint] = token_type_hint if token_type_hint
 
       request(http_method, revoke_url, params_to_req_opts(revoke_params), &block)
     end
@@ -355,6 +353,14 @@ module OAuth2
     end
 
   private
+
+    def warn_deprecated_revoke_token_method
+      @warned_revoke_token_method = true
+      warn(
+        "OAuth2::Client#revoke_token default `token_method: :post_with_query_string` is deprecated and will change to `:post` in oauth2 v2.2.0 (per RFC 7009). " \
+          "Pass `token_method: :post` (recommended) or `token_method: :post_with_query_string` explicitly to silence this warning."
+      )
+    end
 
     # Processes request parameters and transforms them into request options
     #

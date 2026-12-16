@@ -1765,7 +1765,7 @@ RSpec.describe OAuth2::Client do
         }.not_to raise_error
       end
 
-      it "warns when token_method is omitted and preserves query-string default" do
+      it "warns once per client when token_method is omitted and preserves query-string default" do
         client = stubbed_client do |stub|
           stub.post("/oauth/revoke") do |req|
             expect(req.params["token"]).to eq(token)
@@ -1779,6 +1779,10 @@ RSpec.describe OAuth2::Client do
         expect {
           client.revoke_token(token, "access_token")
         }.to output(/revoke_token.*deprecated.*v2\.2\.0/).to_stderr
+
+        expect {
+          client.revoke_token(token, "access_token")
+        }.not_to output.to_stderr
       end
 
       it "submits params in request body without warning when token_method is :post" do
