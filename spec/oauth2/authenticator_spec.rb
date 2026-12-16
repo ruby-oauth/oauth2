@@ -100,11 +100,18 @@ RSpec.describe OAuth2::Authenticator do
 
     context "with Basic authentication" do
       let(:mode) { :basic_auth }
-      let(:header) { "Basic #{Base64.strict_encode64("#{client_id}:#{client_secret}")}" }
+      let(:client_id) { "foo:bar" }
+      let(:client_secret) { "a%2Fb +&=" }
+      let(:header) { "Basic #{Base64.strict_encode64("foo%3Abar:a%252Fb+%2B%26%3D")}" }
 
-      it "encodes credentials in headers" do
+      it "form-encodes each credential before joining them for Basic authentication" do
         output = subject.apply({})
         expect(output).to eq(headers: {"Authorization" => header})
+      end
+
+      it "leaves form-safe characters alone and escapes a trailing newline" do
+        header = described_class.encode_basic_auth("aZ09*._-", "value\n")
+        expect(header).to eq("Basic #{Base64.strict_encode64("aZ09*._-:value%0A")}")
       end
 
       it "does not overwrite existing credentials" do

@@ -104,6 +104,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261213-002 - Direct-sibling Gemfile wiring now covers sibling gems checked out in a directory with a different name (for example the `ruby-openid` gem in `ruby-openid2/`), passing nomono a `subdirs:` map, so the family `*_DEV` variable resolves them locally.
 
+- Form-encode the client ID and secret separately for OAuth Basic authentication (RFC 6749 section 2.3.1), so credentials containing characters such as `:`, `%`, and `+` survive decoding.
+
 ### Security
 
 ## [2.1.0] - 2026-10-25
