@@ -27,14 +27,16 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261206-002 - New optional `templates.include` / `templates.exclude` config keys layer durable per-project deviations over the template profile's default entries; both are re-applied on every templating run. Typical use: monorepos that lint at the root can exclude member RuboCop configs (`exclude: [.rubocop, .rubocop.yml, .rubocop_rspec.yml]`) without the profile sync restoring them.
 
+- kettle-jem-template-20261214-001 - Templating now adds new template defaults to `patterns` and `license_eye.dependency_licenses` in `.structuredmerge/kettle-jem.yml`, keeps project-added items, and drops only items the template itself removed (tracked under `config_defaults` in `.structuredmerge/kettle-jem.lock`). Empty `.github/FUNDING.yml` platform values (`open_collective`, `ko_fi`, `liberapay`, `buy_me_a_coffee`) are filled from configured funding values; existing values are never overwritten.
+
 ### Changed
 
-- [kc] kettle-jem/template: updated 70 project files since the last release:
+- [kc] kettle-jem/template: updated 69 project files since the last release:
   - code and tests (1)
   - configuration (1)
   - dependencies (25)
   - documentation (3)
-  - other (12)
+  - other (11)
   - workflows (28)
 
 - kettle-jem-template-20261203-002 - Updated `CODE_OF_CONDUCT.md` and README
@@ -58,6 +60,8 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261210-003 - Gated `.github/workflows/platforms.yml` pull requests (macOS and Windows) on branch names (`platforms/*`, `macos/*`, `windows/*`, `feature/release*`) or `Release ` PR titles — matching JRuby and TruffleRuby workflows — and documented the branch conventions in `CONTRIBUTING.md`.
 
 - kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.
+
+- kettle-jem-template-20261215-001 - Default CI platforms to Linux for projects without a platform selection; macOS and Windows can be enabled in kettle-jem configuration.
 
 ### Deprecated
 
