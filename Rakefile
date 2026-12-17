@@ -6,7 +6,7 @@
 # kettle-jem will then preserve content between those markers across template runs.
 # kettle-jem:unfreeze
 
-# oauth2 Rakefile v8.0.6 - 2026-12-15
+# oauth2 Rakefile v8.0.7 - 2026-12-17
 # Ruby 2.3 (Safe Navigation) or higher required
 #
 # See LICENSE.md for license information.
@@ -178,6 +178,20 @@ if kettle_jem_selftest_unavailable_note
   desc("(stub) kettle:jem:selftest is unavailable")
   task("kettle:jem:selftest") do
     warn(kettle_jem_selftest_unavailable_note)
+  end
+end
+
+### PERFORMANCE TASKS
+# Duel's performance regression guards: rake duel compares this tree with
+# the main branch (see .duel.rb and duel/). Duel requires Ruby 3.4 or
+# later, so older Rubies get a stub task.
+begin
+  require "duel/rake_task"
+  Duel::RakeTask.new
+rescue LoadError
+  desc("(stub) duel is unavailable")
+  task("duel") do
+    warn("NOTE: duel isn't installed, or is disabled for #{RUBY_VERSION} in the current environment")
   end
 end
 

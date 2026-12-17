@@ -20,7 +20,7 @@ end
 if structuredmerge_remote
   # Keep the released floor when templating with local StructuredMerge paths;
   # kettle-jem-deps-floor advances this requirement from published versions.
-  gem "kettle-jem", "~> 8.0", ">= 8.0.6"
+  gem "kettle-jem", "~> 8.0", ">= 8.0.7"
 end
 
 if kettle_remote

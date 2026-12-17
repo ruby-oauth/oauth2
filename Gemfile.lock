@@ -133,6 +133,9 @@ GEM
       dry-inflector (~> 1.0)
       dry-logic (~> 1.4)
       zeitwerk (~> 2.6)
+    duel (0.4.0)
+      fiddle (~> 1.1)
+      prism (>= 1, < 3)
     emoji_regex (15.0.0)
     erb (6.1.0)
     faraday (2.16.0)
@@ -141,6 +144,7 @@ GEM
       logger
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
+    fiddle (1.1.9)
     gem_bench (2.0.8)
       bundler (>= 1.14)
       version_gem (~> 1.1, >= 1.1.17)
@@ -522,6 +526,7 @@ GEM
     simplecov_lcov_formatter (0.9.0)
       simplecov (>= 0.18)
     sorbet-runtime (0.6.13788)
+    stackprof (0.2.28)
     standard (1.57.0)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.0)
@@ -656,14 +661,15 @@ PLATFORMS
 
 DEPENDENCIES
   addressable (>= 2)
-  anonymous_loader (~> 0.1, >= 0.1.5)
+  anonymous_loader (~> 0.1, >= 0.1.6)
   appraisal2 (~> 3.2, >= 3.2.9)
   appraisal2-rubocop (~> 1.0, >= 1.0.8)
   benchmark (~> 0.5, >= 0.5.0)
   bundler (>= 1.16)
   bundler-audit (~> 0.9.3)
   cgi (~> 0.5)
-  debug (>= 1.11.2)
+  debug (>= 1.12.0)
+  duel (~> 0.4, >= 0.4.0)
   erb (~> 6.0, >= 6.0.7)
   gem_bench (~> 2.0, >= 2.0.8)
   gitmoji-regex (~> 2.0, >= 2.0.19)
@@ -699,6 +705,7 @@ DEPENDENCIES
   rubocop-ruby1_9 (~> 3.0, >= 3.0.7)
   ruby-progressbar (~> 1.13)
   silent_stream
+  stackprof (~> 0.2, >= 0.2.28)
   standard (~> 1.57, >= 1.57.0)
   stone_checksums (~> 1.0, >= 1.0.13)
   stringio (>= 3.2.0)
@@ -757,10 +764,12 @@ CHECKSUMS
   dry-logic (1.6.1) sha256=3cea14d2108b62f1a99d20b993dff3a5c365136a3995202fd33d9a163baedd31
   dry-schema (1.17.0) sha256=404b448f4266998795b88edcd9f5dc51af798d8b3831cc6f60da5a1af8d5faa1
   dry-types (1.9.2) sha256=c52d3d6bdb0269fc299c44a7d9d5fcd736a63b393e2459b38728d9736b7df164
+  duel (0.4.0) sha256=adaef9388445fdfc1aa048d657cccd8ad23216e81f8a3471bdd1f1422aeb3df6
   emoji_regex (15.0.0) sha256=a508b2c0bee561169564e0aec96085020c900520d335e5533fd8e78e59493829
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
   faraday (2.16.0) sha256=61129eff2d33a61d95d659de0abc553f53a9b9cca876495498a8b1ed711666a6
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
+  fiddle (1.1.9) sha256=1caf25cf1d98005b30de44dc6a5f9db7b3bc599e880a30596b9ecdc1376904e2
   gem_bench (2.0.8) sha256=b7a46b3b5cda1949678d6375292137793fd620e1cbea8d843d55cc12b1289a40
   geom2d (0.5.0) sha256=8e96336f4fcddfe5d7858b225744f6198b271b87d5ad5063fe07d6c01efbfb98
   gitmoji-regex (2.0.19) sha256=c4b01f86e675cfc1a3e469c4cf42cf0d4f1d721c792f24ea4079639550eb07fe
@@ -885,6 +894,7 @@ CHECKSUMS
   simplecov-rcov (0.3.7) sha256=372f50bf6df6b6350b7d0c840f2f8bdabe021861a43c26877b747c9ac96139fc
   simplecov_lcov_formatter (0.9.0) sha256=4c1839bb31dcf7a8f7a6474c94ed228aa03b994e9dd5e1965e58b4121b049bed
   sorbet-runtime (0.6.13788) sha256=462c4abcc9e0b20d63612cc00f7ca1f4fa8e8ced4091450952d09951e19d5a4a
+  stackprof (0.2.28) sha256=4ec2ace02f386012b40ca20ef80c030ad711831f59511da12e83b34efb0f9a04
   standard (1.57.0) sha256=4a65ea92421fbaf77fb54da91e16093cf79b335b8f62c35aaa3dd714c8592858
   standard-custom (1.0.2) sha256=424adc84179a074f1a2a309bb9cf7cd6bfdb2b6541f20c6bf9436c0ba22a652b
   standard-performance (1.9.0) sha256=49483d31be448292951d80e5e67cdcb576c2502103c7b40aec6f1b6e9c88e3f2
