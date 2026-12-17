@@ -8,6 +8,7 @@ template_state:
     last_entry_date: '2026-12-17'
   maintenance_changelog:
     kettle-jem/template:
+    - ".duel.rb"
     - ".git-hooks/commit-msg"
     - ".git-hooks/commit-subjects-goalie.txt"
     - ".github/FUNDING.yml"
@@ -25,6 +26,8 @@ template_state:
     - ".github/workflows/macos-ancient.yml"
     - ".github/workflows/macos.yml"
     - ".github/workflows/opencollective.yml"
+    - ".github/workflows/perf-comment.yml"
+    - ".github/workflows/perf.yml"
     - ".github/workflows/platforms.yml"
     - ".github/workflows/ruby-2.4.yml"
     - ".github/workflows/ruby-2.5.yml"
@@ -44,6 +47,7 @@ template_state:
     - ".idea/.gitignore"
     - ".kettle/drift.lock"
     - ".kettle/sponsors.yml"
+    - ".rubocop.yml"
     - ".rubocop_gradual.lock"
     - ".simplecov"
     - ".structuredmerge/kettle-jem.yml"
@@ -60,6 +64,7 @@ template_state:
     - README.md
     - Rakefile
     - SECURITY.md
+    - duel/boot_duel.rb
     - gemfiles/modular/benchmark/vHEAD.gemfile
     - gemfiles/modular/cgi/vHEAD.gemfile
     - gemfiles/modular/changelog.gemfile
